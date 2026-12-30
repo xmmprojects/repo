@@ -114,17 +114,20 @@
     async function loadDuoDockScreenshots() {
       const gallery = document.getElementById('duodock-screens');
       try {
-        const response = await fetch('https://api.github.com/repos/xmmprojects/repo/contents/');
-        if (!response.ok) throw new Error('Could not load repository files');
-        const files = await response.json();
-        const screenshots = files
-          .filter(file => file.type === 'file' && /^duodockimage(\d+)\.png$/i.test(file.name))
-          .map(file => ({ ...file, number: Number(file.name.match(/^duodockimage(\d+)\.png$/i)[1]) }))
+        const response = await fetch('https://api.github.com/repos/xmmprojects/repo/git/trees/main?recursive=1', {
+          headers: { 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('GitHub returned ' + response.status);
+        const data = await response.json();
+        const screenshots = (data.tree || [])
+          .filter(file => file.type === 'blob' && /^duodockimage(\\d+)\\.png$/i.test(file.path))
+          .map(file => ({ path: file.path, number: Number(file.path.match(/^duodockimage(\\d+)\\.png$/i)[1]) }))
           .sort((a, b) => a.number - b.number);
 
         gallery.replaceChildren();
         if (!screenshots.length) {
-          gallery.innerHTML = '<p class="muted">No screenshots uploaded yet.</p>';
+          gallery.textContent = 'No numbered DuoDock screenshots found in the repository root.';
           return;
         }
 
@@ -132,8 +135,9 @@
           const card = document.createElement('div');
           card.className = 'shot';
           const img = document.createElement('img');
-          img.src = file.download_url;
+          img.src = 'https://raw.githubusercontent.com/xmmprojects/repo/main/' + encodeURIComponent(file.path);
           img.alt = 'DuoDock screenshot ' + file.number;
+          img.loading = 'lazy';
           const label = document.createElement('div');
           label.className = 'shot-label';
           label.textContent = 'DuoDock · Preview ' + file.number;
@@ -141,7 +145,11 @@
           gallery.append(card);
         });
       } catch (error) {
-        gallery.innerHTML = '<p class="muted">Could not load screenshots. Please refresh and try again.</p>';
+        gallery.replaceChildren();
+        const message = document.createElement('p');
+        message.className = 'muted';
+        message.textContent = 'Screenshots could not load. GitHub API error: ' + error.message;
+        gallery.append(message);
       }
     }
 
