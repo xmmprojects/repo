@@ -107,6 +107,15 @@
   </div>
 
   <script>
+    // Always open the repository at the landing section, not a remembered scroll position.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('load', () => {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+    });
+
     function toggleDuoDock() {
       const panel = document.getElementById('tweak-details');
       const card = document.getElementById('duodock-card');
