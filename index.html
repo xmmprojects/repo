@@ -118,8 +118,8 @@
         if (!response.ok) throw new Error('Could not load repository files');
         const files = await response.json();
         const screenshots = files
-          .filter(file => file.type === 'file' && /^duodockimage(\\d+)\\.png$/i.test(file.name))
-          .map(file => ({ ...file, number: Number(file.name.match(/^duodockimage(\\d+)\\.png$/i)[1]) }))
+          .filter(file => file.type === 'file' && /^duodockimage(\d+)\.png$/i.test(file.name))
+          .map(file => ({ ...file, number: Number(file.name.match(/^duodockimage(\d+)\.png$/i)[1]) }))
           .sort((a, b) => a.number - b.number);
 
         gallery.replaceChildren();
