@@ -90,15 +90,10 @@
             </div>
           </div>
           <div class="muted">Version 2.8.0 · Package: com.duodock.tweak · By xmmprojects</div>
-          <div class="screens">
-            <div class="shot"><img src="duodockimage1.png" alt="DuoDock screenshot 1"><div class="shot-label">DuoDock · Preview 1</div></div>
-            <div class="shot"><img src="duodockimage2.png" alt="DuoDock screenshot 2"><div class="shot-label">DuoDock · Preview 2</div></div>
-            <div class="shot"><img src="duodockimage3.png" alt="DuoDock screenshot 3"><div class="shot-label">DuoDock · Preview 3</div></div>
-            <div class="shot"><img src="duodockimage4.png" alt="DuoDock screenshot 4"><div class="shot-label">DuoDock · Preview 4</div></div>
-            <div class="shot"><img src="duodockimage5.png" alt="DuoDock screenshot 5"><div class="shot-label">DuoDock · Preview 5</div></div>
-            <div class="shot"><img src="duodockimage6.png" alt="DuoDock screenshot 6"><div class="shot-label">DuoDock · Preview 6</div></div>
+          <div class="screens" id="duodock-screens">
+            <p class="muted">Loading screenshots…</p>
           </div>
-          <div class="download-note">Add your screenshots to the repository root and name them duodockimage1.png, duodockimage2.png, duodockimage3.png, and so on. The numbered previews are shown in order.</div>
+          <div class="download-note">Screenshots are loaded automatically from numbered duodockimage PNG files in the repository root.</div>
         </section>
       </section>
     </main>
@@ -115,6 +110,42 @@
       }
       window.scrollTo(0, 0);
     });
+
+    async function loadDuoDockScreenshots() {
+      const gallery = document.getElementById('duodock-screens');
+      try {
+        const response = await fetch('https://api.github.com/repos/xmmprojects/repo/contents/');
+        if (!response.ok) throw new Error('Could not load repository files');
+        const files = await response.json();
+        const screenshots = files
+          .filter(file => file.type === 'file' && /^duodockimage(\\d+)\\.png$/i.test(file.name))
+          .map(file => ({ ...file, number: Number(file.name.match(/^duodockimage(\\d+)\\.png$/i)[1]) }))
+          .sort((a, b) => a.number - b.number);
+
+        gallery.replaceChildren();
+        if (!screenshots.length) {
+          gallery.innerHTML = '<p class="muted">No screenshots uploaded yet.</p>';
+          return;
+        }
+
+        screenshots.forEach(file => {
+          const card = document.createElement('div');
+          card.className = 'shot';
+          const img = document.createElement('img');
+          img.src = file.download_url;
+          img.alt = 'DuoDock screenshot ' + file.number;
+          const label = document.createElement('div');
+          label.className = 'shot-label';
+          label.textContent = 'DuoDock · Preview ' + file.number;
+          card.append(img, label);
+          gallery.append(card);
+        });
+      } catch (error) {
+        gallery.innerHTML = '<p class="muted">Could not load screenshots. Please refresh and try again.</p>';
+      }
+    }
+
+    loadDuoDockScreenshots();
 
     function toggleDuoDock() {
       const panel = document.getElementById('tweak-details');
