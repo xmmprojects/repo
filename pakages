@@ -1,0 +1,9 @@
+Package: com.duodock.tweak
+Name: DuoDock
+Version: 2.8.0
+Architecture: iphoneos-arm64
+Description: DuoDock by XMM AI
+Maintainer: xmmprojects
+Author: xmmprojects
+Section: Tweaks
+Filename: debs/com.duodock.tweak_2.8.0_iphoneos-arm64.deb
