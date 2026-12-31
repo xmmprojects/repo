@@ -1,0 +1,24 @@
+{
+ "class": "DepictionStackView",
+ "minVersion": "0.1",
+ "headerImage": "https://raw.githubusercontent.com/xmmprojects/repo/main/duodock-banner.png",
+ "tintColor": "#7848D2",
+ "views": [
+  {
+   "class": "DepictionHeaderView",
+   "title": "DuoDock 2.12.0"
+  },
+  {
+   "class": "DepictionMarkdownView",
+   "markdown": "DuoDock by XMM AI duodock allows you to have the ui of iphone duo on any iphone  if ou find bugs please report them at my github repo github.com/xmmprojects/repo/issue"
+  },
+  {
+   "class": "DepictionSubheaderView",
+   "title": "New in 2.12.0"
+  },
+  {
+   "class": "DepictionMarkdownView",
+   "markdown": "Drag apps from the Home Screen onto the side dock."
+  }
+ ]
+}
