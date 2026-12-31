@@ -6,12 +6,12 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: XMMProjects iOS Tweak Repository
-Date: Thu, 31 Dec 2026 08:05:10 UTC
+Date: Thu, 31 Dec 2026 08:09:39 UTC
 MD5Sum:
- 479539e8705348c2849f3c212a619105 741 Packages
- 51a93c9f6548f34758ec13d86ae571db 454 Packages.gz
- 1f897d356f8830477ee968def81477ee 525 Packages.bz2
+ 0638f00c6d9f1024b9472403fff21616 741 Packages
+ 6b09a16020fc1c58d613d37bed627f5e 457 Packages.gz
+ 7b1353574e42b2cca36fe0ca687b2433 532 Packages.bz2
 SHA256:
- 3c30f3d3228ddc1cb7a43a6ad3a3eed43315b14e419c109a0a562892d76bbcf5 741 Packages
- 0e440909d1debeef6f99c140148e144bf7d14914de9843389fea914969d77d68 454 Packages.gz
- 106ddb64e8b4bc74c45e44aefb7aa63e3bb411a9d405107f85b64f97d0214300 525 Packages.bz2
+ bfb05413ffb09e4fc35e70fb08cf9b927fb93e3ec35d6fbc619f250241833887 741 Packages
+ d46558b2132e56547f6139aedf7129cf47827cde6e2cdd1f87fc22486144cff9 457 Packages.gz
+ d7a65cf98d8bd9a1e0a61f7b78166c52c7ccb254f5475dd606796f0dee19c82f 532 Packages.bz2

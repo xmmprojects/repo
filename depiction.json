@@ -6,7 +6,7 @@
  "views": [
   {
    "class": "DepictionHeaderView",
-   "title": "DuoDock 2.14.0"
+   "title": "DuoDock 2.16.0"
   },
   {
    "class": "DepictionMarkdownView",
@@ -14,11 +14,11 @@
   },
   {
    "class": "DepictionSubheaderView",
-   "title": "New in 2.14.0"
+   "title": "New in 2.16.0"
   },
   {
    "class": "DepictionMarkdownView",
-   "markdown": "Custom side dock restored, Home Screen drag to dock, widgets sized 3x2, 3 apps per row."
+   "markdown": "New drag to dock handling, higher widgets with more row space, message alerts in the island with the app icon."
   }
  ]
 }
