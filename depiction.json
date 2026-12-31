@@ -6,7 +6,7 @@
  "views": [
   {
    "class": "DepictionHeaderView",
-   "title": "DuoDock 2.12.0"
+   "title": "DuoDock 2.13.0"
   },
   {
    "class": "DepictionMarkdownView",
@@ -14,11 +14,11 @@
   },
   {
    "class": "DepictionSubheaderView",
-   "title": "New in 2.12.0"
+   "title": "New in 2.13.0"
   },
   {
    "class": "DepictionMarkdownView",
-   "markdown": "Drag apps from the Home Screen onto the side dock."
+   "markdown": "Apple's own dock is now the side dock, with stock drag and drop. Solid rounded background and 3 apps per row."
   }
  ]
 }

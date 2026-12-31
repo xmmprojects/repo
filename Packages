@@ -1,6 +1,6 @@
 Package: com.duodock.tweak
 Name: DuoDock
-Version: 2.12.0
+Version: 2.13.0
 Architecture: iphoneos-arm64
 Description: DuoDock by XMM AI duodock allows you to have the ui of iphone duo on any iphone  if ou find bugs please report them at my github repo github.com/xmmprojects/repo/issue
 Maintainer: xmmprojects
@@ -9,7 +9,7 @@ Section: Tweaks
 Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
 Icon: https://raw.githubusercontent.com/xmmprojects/repo/main/duodock-icon.png
 SileoDepiction: https://raw.githubusercontent.com/xmmprojects/repo/main/depiction.json
-Filename: debs/com.duodock.tweak_2.12.0_iphoneos-arm64.deb
-Size: 50890
-MD5sum: 12ef7233426e8294c94dcba9cc2e50fe
-SHA256: 80068e53acd428af790d2f149f8c11fa37e2b287b19873003b6ae5d46f80eb77
+Filename: debs/com.duodock.tweak_2.13.0_iphoneos-arm64.deb
+Size: 52028
+MD5sum: e1f09fa811f11a30ad81ca214ca54ee9
+SHA256: e1901a0a8754d6a87ed8ce42a506546502ea1a9dd1352474e9a569f14d6cedba
